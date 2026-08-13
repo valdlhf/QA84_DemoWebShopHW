@@ -83,11 +83,20 @@ public class CreateAccountTest extends TestBase{
         click(By.cssSelector("[href='/register']"));
         type(By.id("FirstName"), "Max");
 
-        //8. продоолжаю теперь заполнять другие поля с помощью методов новых
+        //8. продоолжаю теперь заполнять другие поля с помощью методов новых:
+//        type(By.id("LastName"),"Berg");
+//        type(By.id("Email"),"maxb@gm.de");
+//        type(By.id("Password"),"Asdfg12345!");
+//        type(By.id("ConfirmPassword"),"Asdfg12345!");
+
+        //9. создаем рандомность для имейла: прописали в тест базе новый метод newEmail()
         type(By.id("LastName"),"Berg");
-        type(By.id("Email"),"maxb@gm.de");
+        // и вместо почты ткт указали название метода newEmail()
+        //        type(By.id("LastName"),"Berg");
+        type(By.id("Email"),newEmail());
         type(By.id("Password"),"Asdfg12345!");
         type(By.id("ConfirmPassword"),"Asdfg12345!");
+
 
         //кликаем на кнопку регистрации
         click(By.id("register-button"));

@@ -36,7 +36,14 @@ public class TestBase {
         driver.findElement(locator).click();
     }
 
-    //прописали методы лоя проверки регистрации я не поняла из просто скопировала
+    //9. создаем рандомность для имейла: прописали в тест базе новый метод newEmail
+    public String newEmail() {
+        int i = (int) ((System.currentTimeMillis() / 1000) % 3600);
+        String email = "max" + i + "@gmail.com";
+        return email;
+    }
+
+    //прописали методы для проверки регистрации я не поняла из просто скопировала
     public boolean isLogOutPresent() {
         return isElementPresent(By.cssSelector("[href='/logout']"));
     }
